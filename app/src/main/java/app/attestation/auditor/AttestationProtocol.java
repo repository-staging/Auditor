@@ -738,6 +738,11 @@ class AttestationProtocol {
                 throw new GeneralSecurityException("invalid Auditor app signing key");
             }
             appVariant = AUDITOR_APP_VARIANT_DEBUG;
+        } else if (packageName != null && packageName.startsWith("app.attestation.auditor.dev")) {
+            if (!"79F16FC09C581E7CA8C407F4F65449C82675D3090E91D0B38ED3BD771C10053F".equals(signatureDigest)) {
+                throw new GeneralSecurityException("invalid Auditor app signing key");
+            }
+            appVariant = AUDITOR_APP_VARIANT_DEBUG;
         } else {
             throw new GeneralSecurityException("invalid Auditor app package name: " + packageName);
         }
