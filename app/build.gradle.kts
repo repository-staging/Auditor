@@ -44,7 +44,7 @@ android {
     namespace = "app.attestation.auditor"
 
     defaultConfig {
-        applicationId = "app.attestation.auditor"
+        applicationId = "app.attestation.auditor.dev"
         minSdk = 29
         targetSdk = 34
         versionCode = 76
