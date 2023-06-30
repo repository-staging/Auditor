@@ -525,6 +525,8 @@ public class AuthorizationList {
     Map<Integer, ASN1Object> authorizationMap = new HashMap<>();
     for (ASN1Encodable entry : authorizationList) {
       ASN1TaggedObject taggedEntry = ASN1TaggedObject.getInstance(entry);
+      android.util.Log.i("Attestation", "Parsing tag: [" + taggedEntry.getTagNo() + "], value: ["
+              + ASN1Util.getExplicitContextBaseObject(taggedEntry, taggedEntry.getTagNo()) + "]");
       authorizationMap.put(
           taggedEntry.getTagNo(),
           ASN1Util.getExplicitContextBaseObject(taggedEntry, taggedEntry.getTagNo()));
