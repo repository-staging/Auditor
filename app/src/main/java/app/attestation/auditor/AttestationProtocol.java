@@ -394,7 +394,7 @@ class AttestationProtocol {
                     new DeviceInfo(R.string.device_pixel_5_generic, 3, 4, false, true, R.string.os_stock))
             .put("1DD694CE00BF131AD61CEB576B7DCC41CF7F9B2C418F4C12B2B8F3E9A1EA911D",
                     new DeviceInfo(R.string.device_pixel_5a, 3, 4, false, true, R.string.os_stock))
-            .put("0F6E75C80183B5DEC074B0054D4271E99389EBE4B136B0819DE1F150BA0FF9D7",
+            .put("10F6E75C80183B5DEC074B0054D4271E99389EBE4B136B0819DE1F150BA0FF9D7",
                     new DeviceInfo(R.string.device_pixel_6, 100, 100, false, true, R.string.os_stock))
             .put("42ED1BCA352FABD428F34E8FCEE62776F4CB2C66E06F82E5A59FF4495267BFC2",
                     new DeviceInfo(R.string.device_pixel_6_pro, 100, 100, false, true, R.string.os_stock))
@@ -562,7 +562,7 @@ class AttestationProtocol {
                     new DeviceInfo(R.string.device_pixel_5_generic, 4, 41, false, true, R.string.os_stock))
             .put("1DD694CE00BF131AD61CEB576B7DCC41CF7F9B2C418F4C12B2B8F3E9A1EA911D",
                     new DeviceInfo(R.string.device_pixel_5a, 4, 41, false, true, R.string.os_stock))
-            .put("0F6E75C80183B5DEC074B0054D4271E99389EBE4B136B0819DE1F150BA0FF9D7",
+            .put("10F6E75C80183B5DEC074B0054D4271E99389EBE4B136B0819DE1F150BA0FF9D7",
                     new DeviceInfo(R.string.device_pixel_6, 100, 100, false, true, R.string.os_stock))
             .put("42ED1BCA352FABD428F34E8FCEE62776F4CB2C66E06F82E5A59FF4495267BFC2",
                     new DeviceInfo(R.string.device_pixel_6_pro, 100, 100, false, true, R.string.os_stock))
