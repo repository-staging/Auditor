@@ -269,7 +269,8 @@ class AttestationProtocol {
 
         // Generic device info always have false rollback resistance, and skips boot and vendor patch level checks.
         boolean isGeneric() {
-            return GENERIC_DEVICE_STOCK.equals(this) || GENERIC_DEVICE_STRONGBOX_STOCK.equals(this);
+            return GENERIC_DEVICE_STOCK.equals(this) || GENERIC_DEVICE_STRONGBOX_STOCK.equals(this)
+                    || GENERIC_DEVICE_CUSTOM.equals(this) || GENERIC_DEVICE_STRONGBOX_CUSTOM.equals(this);
         }
     }
 
@@ -595,6 +596,11 @@ class AttestationProtocol {
     private static final DeviceInfo GENERIC_DEVICE_STRONGBOX_STOCK =
             new DeviceInfo(R.string.generic_device_name_unknown, 1, 1, false, true, R.string.generic_device_os_stock);
 
+    private static final DeviceInfo GENERIC_DEVICE_CUSTOM =
+            new DeviceInfo(R.string.generic_device_name_unknown, 1, 1, false, false, R.string.generic_device_os_custom);
+    private static final DeviceInfo GENERIC_DEVICE_STRONGBOX_CUSTOM =
+            new DeviceInfo(R.string.generic_device_name_unknown, 1, 1, false, true, R.string.generic_device_os_custom);
+
     private static byte[] getChallengeIndex(final Context context) {
         final SharedPreferences global = PreferenceManager.getDefaultSharedPreferences(context);
         final String challengeIndexSerialized = global.getString(KEY_CHALLENGE_INDEX, null);
@@ -759,16 +765,16 @@ class AttestationProtocol {
             throw new GeneralSecurityException("missing root of trust");
         }
         if (!rootOfTrust.deviceLocked) {
-            throw new GeneralSecurityException("device is not locked");
+            Log.e(TAG, "device lock detection skipped for debugging", new GeneralSecurityException("device is not locked"));
         }
         final RootOfTrust.VerifiedBootState verifiedBootState = rootOfTrust.verifiedBootState;
         final String verifiedBootKey = BaseEncoding.base16().encode(rootOfTrust.verifiedBootKey);
         final DeviceInfo device;
         if (verifiedBootState == RootOfTrust.VerifiedBootState.SELF_SIGNED) {
             if (attestationSecurityLevelEnum == ParsedAttestationRecord.SecurityLevel.STRONG_BOX) {
-                device = fingerprintsStrongBoxCustomOS.get(verifiedBootKey);
+                device = fingerprintsStrongBoxCustomOS.getOrDefault(verifiedBootKey, GENERIC_DEVICE_STRONGBOX_CUSTOM);
             } else {
-                device = fingerprintsCustomOS.get(verifiedBootKey);
+                device = fingerprintsCustomOS.getOrDefault(verifiedBootKey, GENERIC_DEVICE_CUSTOM);
             }
         } else if (verifiedBootState == RootOfTrust.VerifiedBootState.VERIFIED) {
             if (attestationSecurityLevelEnum == ParsedAttestationRecord.SecurityLevel.STRONG_BOX) {
@@ -776,6 +782,9 @@ class AttestationProtocol {
             } else {
                 device = fingerprintsStock.getOrDefault(verifiedBootKey, GENERIC_DEVICE_STOCK);
             }
+        } else if (verifiedBootState == RootOfTrust.VerifiedBootState.UNVERIFIED) {
+            device = GENERIC_DEVICE_CUSTOM;
+            Log.e(TAG, "Unverified state of verified boot", new GeneralSecurityException("verified boot state is not verified or self signed"));
         } else {
             throw new GeneralSecurityException("verified boot state is not verified or self signed");
         }
@@ -1063,6 +1072,8 @@ class AttestationProtocol {
         final String deviceInfoAttestation;
         if (verified.osName == R.string.generic_device_os_stock) {
             deviceInfoAttestation = context.getString(R.string.generic_device_info_attestation_supported);
+        } else if (verified.osName == R.string.generic_device_os_custom) {
+            deviceInfoAttestation = context.getString(R.string.generic_device_info_attestation_supported_debug);
         } else if (context.getString(R.string.generic_device_name_unknown).equals(verified.device)) {
             if (verified.osVersion >= OS_VERSION_MINIMUM_WITH_DEVICE_INFO_ATTESTATION_SUPPORT) {
                 deviceInfoAttestation = context.getString(R.string.generic_device_info_attestation_unsupported_error);
