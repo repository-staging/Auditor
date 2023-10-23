@@ -38,6 +38,7 @@ import org.bouncycastle.asn1.ASN1InputStream;
 import org.bouncycastle.asn1.ASN1Integer;
 import org.bouncycastle.asn1.ASN1OctetString;
 import org.bouncycastle.asn1.ASN1Sequence;
+import org.bouncycastle.asn1.ASN1Util;
 import org.bouncycastle.asn1.DEROctetString;
 import org.bouncycastle.asn1.DERSequence;
 
@@ -70,10 +71,12 @@ public class ParsedAttestationRecord {
     this.attestationChallenge =
         ((ASN1OctetString) extensionData.getObjectAt(ATTESTATION_CHALLENGE_INDEX)).getOctets();
     this.uniqueId = ((ASN1OctetString) extensionData.getObjectAt(UNIQUE_ID_INDEX)).getOctets();
+    android.util.Log.i("Attestation", "Parsing tag... for software enforced info");
     this.softwareEnforced =
         AuthorizationList.createAuthorizationList(
             ((ASN1Sequence) extensionData.getObjectAt(SW_ENFORCED_INDEX)).toArray(),
             attestationVersion);
+    android.util.Log.i("Attestation", "Parsing tag... for tee enforced info");
     this.teeEnforced =
         AuthorizationList.createAuthorizationList(
             ((ASN1Sequence) extensionData.getObjectAt(TEE_ENFORCED_INDEX)).toArray(),
