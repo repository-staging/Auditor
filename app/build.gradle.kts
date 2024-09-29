@@ -36,6 +36,13 @@ android {
                 keyAlias = keystoreProperties["uploadKeyAlias"] as String
                 keyPassword = keystoreProperties["uploadKeyPassword"] as String
             }
+
+            create("dev") {
+                storeFile = rootProject.file(keystoreProperties["storeFile"]!!)
+                storePassword = keystoreProperties["storePassword"] as String
+                keyAlias = keystoreProperties["uploadKeyAlias"] as String
+                keyPassword = keystoreProperties["uploadKeyPassword"] as String
+            }
         }
     }
 
@@ -74,6 +81,22 @@ android {
 
         getByName("debug") {
             applicationIdSuffix = ".debug"
+        }
+
+        create("dev-release") {
+            initWith(getByName("release"))
+            applicationIdSuffix = ".dev"
+            if (useKeystoreProperties) {
+                signingConfig = signingConfigs.getByName("dev")
+            }
+        }
+
+        create("dev-debug") {
+            initWith(getByName("debug"))
+            applicationIdSuffix = ".dev.debug"
+            if (useKeystoreProperties) {
+                signingConfig = signingConfigs.getByName("dev")
+            }
         }
     }
 
