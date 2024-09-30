@@ -661,9 +661,11 @@ class AttestationProtocol {
         // verified boot security checks
         final RootOfTrust rootOfTrust = teeEnforced.rootOfTrust.orElse(null);
         if (rootOfTrust == null) {
+            if (!BuildConfig.DEBUG)
             throw new GeneralSecurityException("missing root of trust");
         }
         if (!rootOfTrust.deviceLocked) {
+            if (!BuildConfig.DEBUG)
             throw new GeneralSecurityException("device is not locked");
         }
         final RootOfTrust.VerifiedBootState verifiedBootState = rootOfTrust.verifiedBootState;
@@ -681,6 +683,11 @@ class AttestationProtocol {
             } else {
                 device = fingerprintsStock.get(verifiedBootKey);
             }
+        } else if (BuildConfig.DEBUG) {
+            Log.i(TAG, "verifiedBootState: " + verifiedBootState + " , override to placeholder for debug builds");
+
+            device = new DeviceInfo(R.string.device_pixel_tablet, 100, 100,
+                    false, true, R.string.os_graphene);
         } else {
             throw new GeneralSecurityException("verified boot state is not verified or self signed");
         }
