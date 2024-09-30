@@ -1300,6 +1300,7 @@ class AttestationProtocol {
         return pm.getApplicationInfo(packageName, PackageManager.ApplicationInfoFlags.of(flags));
     }
 
+    @SuppressLint("NewApi")
     static AttestationResult generateSerialized(final Context context, final byte[] challengeMessage,
             String index, final String statePrefix) throws GeneralSecurityException, IOException {
         if (challengeMessage.length < CHALLENGE_MESSAGE_LENGTH) {
