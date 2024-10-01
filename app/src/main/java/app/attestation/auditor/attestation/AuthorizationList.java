@@ -528,6 +528,8 @@ public class AuthorizationList {
       authorizationMap.put(
           taggedEntry.getTagNo(),
           ASN1Util.getExplicitContextBaseObject(taggedEntry, taggedEntry.getTagNo()));
+      android.util.Log.i("Attestation", "Parsing tag: [" + taggedEntry.getTagNo() + "], value: ["
+                    + ASN1Util.getExplicitContextBaseObject(taggedEntry, taggedEntry.getTagNo()) + "]");
     }
     return authorizationMap;
   }

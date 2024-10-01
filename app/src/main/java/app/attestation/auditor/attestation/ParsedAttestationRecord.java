@@ -70,10 +70,12 @@ public class ParsedAttestationRecord {
     this.attestationChallenge =
         ((ASN1OctetString) extensionData.getObjectAt(ATTESTATION_CHALLENGE_INDEX)).getOctets();
     this.uniqueId = ((ASN1OctetString) extensionData.getObjectAt(UNIQUE_ID_INDEX)).getOctets();
+    android.util.Log.i("Attestation", "Parsing tag... for software enforced info");
     this.softwareEnforced =
         AuthorizationList.createAuthorizationList(
             ((ASN1Sequence) extensionData.getObjectAt(SW_ENFORCED_INDEX)).toArray(),
             attestationVersion);
+    android.util.Log.i("Attestation", "Parsing tag... for tee enforced info");
     this.teeEnforced =
         AuthorizationList.createAuthorizationList(
             ((ASN1Sequence) extensionData.getObjectAt(TEE_ENFORCED_INDEX)).toArray(),
