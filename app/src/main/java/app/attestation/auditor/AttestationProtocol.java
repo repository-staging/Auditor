@@ -734,6 +734,9 @@ class AttestationProtocol {
         if (device.rollbackResistant && !teeEnforced.rollbackResistant) {
             throw new GeneralSecurityException("expected rollback resistant key");
         }
+        if (device.rollbackResistant && !teeEnforced.rollbackResistance) {
+            throw new GeneralSecurityException("expected rollback resistance key");
+        }
 
         // version sanity checks
         final int attestationVersion = attestation.attestationVersion;
@@ -794,6 +797,9 @@ class AttestationProtocol {
             }
             if (device.rollbackResistant && !teeEnforced1.rollbackResistant) {
                 throw new GeneralSecurityException("expected rollback resistant attest key");
+            }
+            if (device.rollbackResistant && !teeEnforced1.rollbackResistance) {
+                throw new GeneralSecurityException("expected new rollback resistance attest key");
             }
 
             if (!hasPersistentKey) {
