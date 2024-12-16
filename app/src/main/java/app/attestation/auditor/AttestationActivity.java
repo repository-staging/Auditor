@@ -13,6 +13,7 @@ import android.graphics.Bitmap;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.SecurityStateManager;
 import android.text.Html;
 import android.text.Spanned;
 import android.util.Log;
@@ -225,6 +226,33 @@ public class AttestationActivity extends AppCompatActivity {
             stage = Stage.Auditee;
             startQrScanner();
         });
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {
+            SecurityStateManager securityStateManager =
+                    this.getSystemService(SecurityStateManager.class);
+
+            if (securityStateManager != null) {
+                Bundle extraSecurityStateTmp = Bundle.EMPTY;
+                try {
+                    Bundle globalSecurityState = securityStateManager.getGlobalSecurityState();
+                    String securityStateExtKey = "android.ext.SECURITY_STATE_EXT";
+                    extraSecurityStateTmp = globalSecurityState.getBundle(securityStateExtKey);
+                    if (extraSecurityStateTmp != null) {
+                        extraSecurityStateTmp.getInt("unparcel_stub_key");
+                        Log.i(TAG, "extra security state: " + extraSecurityStateTmp.toString());
+                    }
+                } catch (SecurityException e) {
+                    Log.e(TAG, "", e);
+                    String message = e.getMessage();
+                    if (message == null || !message.startsWith("get package info")
+                            || !message.endsWith("requires "
+                            + "android.permission.INTERACT_ACROSS_USERS_FULL or "
+                            + "android.permission.INTERACT_ACROSS_USERS to access user 0.")) {
+                        // throw new GeneralSecurityException(e);
+                    }
+                }
+            }
+        }
 
         binding.content.auditor.setOnClickListener(view -> {
             snackbar.dismiss();
